@@ -9,20 +9,23 @@
 <meta property="og:title" content="Carlos Gohan | A Jornada do Atleta">
 <meta property="og:description" content="A história de um menino apaixonado por movimento.">
 <meta property="og:type" content="website">
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;800;900&family=Barlow:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
 
 <script>
   document.documentElement.classList.add('js');
+  // Mostra uma moldura discreta quando a foto ainda não existe na pasta.
   document.addEventListener('error', function (e) {
     var foto = e.target.closest && e.target.closest('.foto');
     if (!foto || e.target.tagName !== 'IMG') return;
     foto.classList.add('vazia');
+    // O nome do arquivo só aparece no seu computador, nunca no site publicado.
     if (!/^http/.test(location.protocol)) {
       foto.dataset.arquivo = e.target.getAttribute('src');
     }
   }, true);
+  // Fotos carregadas podem ser ampliadas.
   document.addEventListener('load', function (e) {
     var foto = e.target.closest && e.target.closest('.foto');
     if (!foto || e.target.tagName !== 'IMG') return;
@@ -73,6 +76,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 :focus-visible { outline: 2px solid var(--destaque); outline-offset: 4px; }
 ::selection { background: var(--destaque); color: #0b0a09; }
 
+/* Granulação de película */
 body::after {
   content: "";
   position: fixed;
@@ -80,7 +84,7 @@ body::after {
   z-index: 60;
   pointer-events: none;
   opacity: .05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 h1, h2, h3 {
@@ -180,21 +184,21 @@ h2 {
 
 .capa-foto {
   position: absolute;
-  inset: 0;
+  inset: 0 3vw 0 auto;
   z-index: -2;
-  width: 100%;
   height: 100%;
+  aspect-ratio: 864 / 1143;
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 20%, #000 78%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 20%, #000 78%, transparent);
 }
 
-.capa-foto picture,
 .capa-foto img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 75% 25%;
-  filter: contrast(1.06) saturate(.92) brightness(.94);
-  transform-origin: 70% 35%;
+  filter: contrast(1.08) saturate(.88) brightness(.92);
+  transform-origin: 48% 38%;
   animation: aproximar 14s var(--suave) both;
 }
 
@@ -204,11 +208,12 @@ h2 {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(to top, var(--fundo) 0%, rgba(11,10,9,.45) 20%, transparent 45%),
-    linear-gradient(to right, rgba(11,10,9,.78), rgba(11,10,9,.25) 45%, transparent 65%),
-    linear-gradient(to bottom, rgba(11,10,9,.55), transparent 18%);
+    linear-gradient(to top, var(--fundo) 0%, rgba(11,10,9,.55) 22%, transparent 48%),
+    linear-gradient(to right, rgba(11,10,9,.72), transparent 58%),
+    linear-gradient(to bottom, rgba(11,10,9,.6), transparent 20%);
 }
 
+/* Barras de cinema que se abrem na entrada */
 .barra {
   position: absolute;
   inset-inline: 0;
@@ -254,7 +259,7 @@ h2 {
 .capa-conteudo > :nth-child(2) { animation-delay: 1.3s; }
 .capa-conteudo > :nth-child(3) { animation-delay: 1.45s; }
 
-@keyframes aproximar { from { transform: scale(1.12); } to { transform: scale(1.01); } }
+@keyframes aproximar { from { transform: scale(1.16); } to { transform: scale(1.02); } }
 @keyframes abrir { to { transform: scaleY(0); } }
 @keyframes surgir { from { opacity: 0; transform: translateY(36px); } }
 
@@ -266,8 +271,9 @@ h2 {
   border-bottom: 1px solid var(--linha);
 }
 
-.numeros div { padding-right: 1.5rem; display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.numeros div { padding-right: 1.5rem; }
 .numeros dt { color: var(--texto-2); font-size: 1rem; line-height: 1.4; max-width: 22ch; }
+.numeros div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 
 .numeros dd {
   font-family: var(--titulo);
@@ -373,463 +379,92 @@ h2 {
   max-width: 1400px;
   margin: auto;
   display: flex;
-html
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Carlos Gohan | A Jornada do Atleta</title>
-<meta name="description" content="Da calistenia aos 2 anos de idade ao respeito dos maiores nomes da musculação no Brasil. Conheça a jornada de Carlos Gohan.">
-<meta name="theme-color" content="#0b0a09">
-<meta property="og:title" content="Carlos Gohan | A Jornada do Atleta">
-<meta property="og:description" content="A história de um menino apaixonado por movimento.">
-<meta property="og:type" content="website">
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com" rel="stylesheet">
-
-<script>
-  document.documentElement.classList.add('js');
-  document.addEventListener('error', function (e) {
-    var foto = e.target.closest && e.target.closest('.foto');
-    if (!foto || e.target.tagName !== 'IMG') return;
-    foto.classList.add('vazia');
-    if (!/^http/.test(location.protocol)) {
-      foto.dataset.arquivo = e.target.getAttribute('src');
-    }
-  }, true);
-  document.addEventListener('load', function (e) {
-    var foto = e.target.closest && e.target.closest('.foto');
-    if (!foto || e.target.tagName !== 'IMG') return;
-    foto.classList.add('pronta');
-    foto.tabIndex = 0;
-    foto.setAttribute('role', 'button');
-    foto.setAttribute('aria-label', 'Ampliar foto: ' + e.target.alt);
-  }, true);
-</script>
-
-<style>
-:root {
-  --fundo: #0b0a09;
-  --fundo-2: #13110f;
-  --texto: #f3eee5;
-  --texto-2: #b9b1a5;
-  --linha: rgba(243, 238, 229, .15);
-  --destaque: #f7d622;
-  --titulo: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  --corpo: 'Barlow', Arial, sans-serif;
-  --serifa: 'Newsreader', Georgia, serif;
-  --margem: clamp(1.25rem, 5vw, 6rem);
-  --suave: cubic-bezier(.16, 1, .3, 1);
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
-  background: var(--fundo);
-}
-
-body {
-  background: var(--fundo);
-  color: var(--texto);
-  font-family: var(--corpo);
-  font-size: 1.0625rem;
-  line-height: 1.7;
-  overflow-x: clip;
-  -webkit-font-smoothing: antialiased;
-}
-
-body.travado { overflow: hidden; }
-img { display: block; max-width: 100%; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-:focus-visible { outline: 2px solid var(--destaque); outline-offset: 4px; }
-::selection { background: var(--destaque); color: #0b0a09; }
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: .05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
-}
-
-h1, h2, h3 {
-  font-family: var(--titulo);
-  text-transform: uppercase;
-  text-wrap: balance;
-}
-
-h2 {
-  font-size: clamp(3.25rem, 8vw, 7.5rem);
-  font-weight: 900;
-  line-height: .86;
-  letter-spacing: -.015em;
-}
-
-.secao { padding: clamp(6rem, 13vw, 12rem) var(--margem); }
-.miolo { max-width: 1400px; margin-inline: auto; }
-
-.abertura {
-  font-family: var(--serifa);
-  font-size: clamp(1.25rem, 1.9vw, 1.65rem);
-  font-weight: 300;
-  line-height: 1.45;
-  color: var(--texto-2);
-  max-width: 34ch;
-}
-
-.cabecalho {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
   flex-wrap: wrap;
-  gap: 2rem 4rem;
-  margin-bottom: clamp(3rem, 7vw, 6.5rem);
-}
-
-/* ---------- MENU ---------- */
-.topo {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 50;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1.5rem var(--margem);
-  transition: background .4s, padding .4s;
-}
-
-.topo.rolou {
-  padding-block: 1rem;
-  background: rgba(11, 10, 9, .94);
-}
-
-.marca {
-  position: relative;
-  z-index: 2;
+  justify-content: center;
+  gap: .1em .5em;
   font-family: var(--titulo);
-  font-weight: 800;
-  font-size: 1.45rem;
-  line-height: 1;
-  letter-spacing: .05em;
-  text-transform: uppercase;
-}
-
-.menu { display: flex; gap: clamp(1.25rem, 2.5vw, 2.5rem); }
-
-.menu a {
-  font-size: .95rem;
-  font-weight: 500;
-  padding: .4rem 0;
-  background: linear-gradient(var(--destaque), var(--destaque)) 0 100% / 0 2px no-repeat;
-  transition: background-size .4s var(--suave);
-}
-
-.menu a:hover, .menu a.ativo { background-size: 100% 2px; }
-.abrir-menu { display: none; }
-
-/* ---------- CAPA ---------- */
-.capa {
-  position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  align-items: flex-end;
-  padding: 7rem var(--margem) clamp(3rem, 7vh, 5rem);
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.capa-fundo {
-  position: absolute;
-  inset: -4rem;
-  z-index: -3;
-  background: url("capa.png") center 30% / cover;
-  filter: blur(38px) brightness(.38) saturate(.65);
-}
-
-.capa-foto {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-.capa-foto picture,
-.capa-foto img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 75% 25%;
-  filter: contrast(1.06) saturate(.92) brightness(.94);
-  transform-origin: 70% 35%;
-  animation: aproximar 14s var(--suave) both;
-}
-
-.capa::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(to top, var(--fundo) 0%, rgba(11,10,9,.45) 20%, transparent 45%),
-    linear-gradient(to right, rgba(11,10,9,.78), rgba(11,10,9,.25) 45%, transparent 65%),
-    linear-gradient(to bottom, rgba(11,10,9,.55), transparent 18%);
-}
-
-.barra {
-  position: absolute;
-  inset-inline: 0;
-  z-index: 3;
-  height: 50%;
-  background: #050504;
-  animation: abrir 1.7s .15s cubic-bezier(.77, 0, .18, 1) both;
-}
-.barra.cima { top: 0; transform-origin: top; }
-.barra.baixo { bottom: 0; transform-origin: bottom; }
-
-.capa h1 {
-  font-size: min(17vw, 36vh);
+  font-size: clamp(2.5rem, 6.8vw, 6.4rem);
   font-weight: 900;
-  line-height: .79;
-  letter-spacing: -.025em;
-  margin-left: -.03em;
-}
-
-.capa h1 span { display: block; }
-.capa h1 span:last-child { color: var(--destaque); }
-
-.capa-texto {
-  margin-top: 2rem;
-  max-width: 35ch;
-  font-family: var(--serifa);
-  font-size: clamp(1.2rem, 1.7vw, 1.55rem);
-  line-height: 1.42;
-}
-
-.capa-link {
-  display: inline-block;
-  margin-top: 2rem;
-  padding: .95rem 1.7rem;
-  background: var(--texto);
-  color: var(--fundo);
-  font-weight: 600;
-  transition: background .3s;
-}
-.capa-link:hover { background: var(--destaque); }
-
-.capa-conteudo > * { animation: surgir 1.3s 1.1s var(--suave) both; }
-.capa-conteudo > :nth-child(2) { animation-delay: 1.3s; }
-.capa-conteudo > :nth-child(3) { animation-delay: 1.45s; }
-
-@keyframes aproximar { from { transform: scale(1.12); } to { transform: scale(1.01); } }
-@keyframes abrir { to { transform: scaleY(0); } }
-@keyframes surgir { from { opacity: 0; transform: translateY(36px); } }
-
-/* ---------- NÚMEROS ---------- */
-.numeros {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: clamp(2.5rem, 5vw, 4.5rem) var(--margem);
-  border-bottom: 1px solid var(--linha);
-}
-
-.numeros div { padding-right: 1.5rem; display: flex; flex-direction: column-reverse; justify-content: flex-end; }
-.numeros dt { color: var(--texto-2); font-size: 1rem; line-height: 1.4; max-width: 22ch; }
-
-.numeros dd {
-  font-family: var(--titulo);
-  font-weight: 800;
-  font-size: clamp(2.75rem, 5.5vw, 5rem);
-  line-height: 1;
-  margin-bottom: .6rem;
-  white-space: nowrap;
-}
-
-/* ---------- FOTOS ---------- */
-.foto {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 3 / 4;
-  background: var(--fundo-2);
-}
-
-.foto img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-  filter: contrast(1.05) saturate(.88);
-  transition: transform 1.4s var(--suave), filter .8s;
-}
-
-.foto.pronta { cursor: zoom-in; }
-.foto.pronta:hover img { transform: scale(1.045); filter: none; }
-
-.foto figcaption {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 4rem 1.25rem 1.1rem;
-  font-size: .95rem;
-  font-weight: 500;
-  line-height: 1.35;
-  background: linear-gradient(to top, rgba(11,10,9,.88), transparent);
-}
-
-.foto.vazia {
-  background: radial-gradient(ellipse at 50% 25%, #302a22, #151310 70%);
-}
-.foto.vazia img { display: none; }
-.foto.vazia::after {
-  content: attr(data-arquivo);
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: var(--texto-2);
-  font-size: .95rem;
-}
-
-/* ---------- TRAJETÓRIA ---------- */
-.historia {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: clamp(3rem, 8vw, 9rem);
-  align-items: start;
-}
-
-.historia > .foto { position: sticky; top: 6rem; max-height: calc(100vh - 8rem); width: 100%; }
-.historia .abertura { margin: 2rem 0 3.5rem; }
-
-.historia h3 {
-  font-size: clamp(1.9rem, 3vw, 2.75rem);
-  font-weight: 800;
-  line-height: 1;
-  margin-bottom: 1.5rem;
-}
-
-.prosa p { max-width: 62ch; color: #d8d1c6; }
-.prosa p + p { margin-top: 1.4rem; }
-.prosa strong { color: var(--texto); font-weight: 600; }
-
-.pilares { margin-top: 3.5rem; border-top: 1px solid var(--linha); }
-.pilares div {
-  display: grid;
-  grid-template-columns: 11rem 1fr;
-  gap: 1.5rem;
-  align-items: baseline;
-  padding: 1.3rem 0;
-  border-bottom: 1px solid var(--linha);
-}
-.pilares dt {
-  font-family: var(--titulo);
-  font-size: 1.45rem;
-  font-weight: 800;
+  line-height: .98;
+  letter-spacing: -.015em;
   text-transform: uppercase;
-  line-height: 1.1;
 }
-.pilares dd { color: var(--texto-2); }
 
-/* ---------- CRÉDITOS DOS ESPORTES ---------- */
-.esportes {
-  padding: clamp(4rem, 9vw, 8rem) var(--margem);
-  background: var(--destaque);
-  color: #0b0a09;
-}
-.esportes ul {
-  list-style: none;
-  max-width: 1400px;
-  margin: auto;
-  display: flex;
-Use o código com cuidado.
-flex-wrap: wrap;
-justify-content: center;
-gap: .1em .5em;
-font-family: var(--titulo);
-font-size: clamp(2.5rem, 6.8vw, 6.4rem);
-font-weight: 900;
-line-height: .98;
-letter-spacing: -.015em;
-text-transform: uppercase;
-}
 /* ---------- LINHA DO TEMPO ---------- */
 .linha { position: relative; }
 .linha::before, .linha-progresso {
-content: "";
-position: absolute;
-top: 0;
-left: 0;
-width: 2px;
-height: 100%;
-background: var(--linha);
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--linha);
 }
 .linha-progresso {
-background: var(--destaque);
-transform: scaleY(var(--avanco, 0));
-transform-origin: top;
+  background: var(--destaque);
+  transform: scaleY(var(--avanco, 0));
+  transform-origin: top;
 }
+
 .capitulo {
-display: grid;
-grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-gap: clamp(2rem, 5vw, 5rem);
-padding: 0 0 clamp(6rem, 11vw, 10rem) clamp(1.75rem, 4vw, 4rem);
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  padding: 0 0 clamp(6rem, 11vw, 10rem) clamp(1.75rem, 4vw, 4rem);
 }
 .capitulo:last-child { padding-bottom: 0; }
+
 .idade {
-position: sticky;
-top: 7rem;
-align-self: start;
-font-family: var(--titulo);
-font-weight: 900;
-font-size: clamp(5rem, 11vw, 11rem);
-line-height: .78;
-letter-spacing: -.03em;
+  position: sticky;
+  top: 7rem;
+  align-self: start;
+  font-family: var(--titulo);
+  font-weight: 900;
+  font-size: clamp(5rem, 11vw, 11rem);
+  line-height: .78;
+  letter-spacing: -.03em;
 }
 .idade small {
-display: block;
-margin-top: 1.2rem;
-font-family: var(--serifa);
-font-size: 1.35rem;
-font-style: italic;
-font-weight: 400;
-line-height: 1.3;
-letter-spacing: 0;
-color: var(--texto-2);
+  display: block;
+  margin-top: 1.2rem;
+  font-family: var(--serifa);
+  font-size: 1.35rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--texto-2);
 }
+
 .capitulo h3 {
-font-size: clamp(2.2rem, 4.2vw, 4rem);
-font-weight: 800;
-line-height: .94;
-margin-bottom: 1.4rem;
+  font-size: clamp(2.2rem, 4.2vw, 4rem);
+  font-weight: 800;
+  line-height: .94;
+  margin-bottom: 1.4rem;
 }
 .capitulo p { max-width: 60ch; color: #d8d1c6; }
+
 .fotos { display: grid; gap: clamp(.6rem, 1.2vw, 1.1rem); margin-top: 2.75rem; }
 .fotos.uma { max-width: 560px; }
 .fotos.duas { grid-template-columns: 1.25fr 1fr; align-items: end; }
 .fotos.tres { grid-template-columns: 1fr 1fr; }
 .fotos.tres .foto:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 5; }
+
 /* ---------- FAMÍLIA ---------- */
 .familia { background: #f0e9dc; color: #1a1714; }
 .familia .abertura { color: #5d554b; }
 .familia-grade {
-display: grid;
-grid-template-columns: repeat(12, minmax(0, 1fr));
-gap: clamp(1rem, 2vw, 2rem);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 2rem);
 }
 .familia .prosa { grid-column: 1 / 7; align-self: center; padding-right: 2rem; }
 .familia .prosa h3 {
-font-size: clamp(2rem, 3.6vw, 3.4rem);
-font-weight: 800;
-line-height: .96;
-margin-bottom: 1.75rem;
+  font-size: clamp(2rem, 3.6vw, 3.4rem);
+  font-weight: 800;
+  line-height: .96;
+  margin-bottom: 1.75rem;
 }
 .familia .prosa p { color: #3f3932; }
 .familia .prosa strong { color: #1a1714; }
@@ -837,337 +472,472 @@ margin-bottom: 1.75rem;
 .familia .foto:nth-of-type(1) { grid-column: 7 / 13; }
 .familia .foto:nth-of-type(2) { grid-column: 1 / 6; }
 .familia .foto:nth-of-type(3) { grid-column: 6 / 10; align-self: end; }
+
 .familia blockquote {
-margin-top: clamp(4rem, 9vw, 8rem);
-font-family: var(--serifa);
-font-size: clamp(1.75rem, 4vw, 3.6rem);
-font-weight: 300;
-line-height: 1.18;
-letter-spacing: -.02em;
-max-width: 25em;
-text-wrap: balance;
+  margin-top: clamp(4rem, 9vw, 8rem);
+  font-family: var(--serifa);
+  font-size: clamp(1.75rem, 4vw, 3.6rem);
+  font-weight: 300;
+  line-height: 1.18;
+  letter-spacing: -.02em;
+  max-width: 25em;
+  text-wrap: balance;
 }
+
 /* ---------- GALERIA ---------- */
 .galeria { padding-inline: 0; }
 .galeria .cabecalho { padding-inline: var(--margem); }
 .pelicula {
-display: flex;
-gap: clamp(.6rem, 1.2vw, 1.1rem);
-overflow-x: auto;
-scroll-snap-type: x proximity;
-scroll-padding-inline: var(--margem);
-padding: 0 var(--margem) 1.75rem;
-scrollbar-color: var(--destaque) var(--fundo-2);
-scrollbar-width: thin;
+  display: flex;
+  gap: clamp(.6rem, 1.2vw, 1.1rem);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--margem);
+  padding: 0 var(--margem) 1.75rem;
+  scrollbar-color: var(--destaque) var(--fundo-2);
+  scrollbar-width: thin;
 }
 .pelicula .foto {
-flex: 0 0 auto;
-height: min(78vh, 760px);
-max-width: 84vw;
-scroll-snap-align: start;
+  flex: 0 0 auto;
+  height: min(78vh, 760px);
+  max-width: 84vw;
+  scroll-snap-align: start;
 }
+
 /* ---------- DEPOIMENTO ---------- */
 .palavra {
-position: relative;
-isolation: isolate;
-overflow: hidden;
-padding-block: clamp(8rem, 17vw, 16rem);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(8rem, 17vw, 16rem);
 }
 .palavra::before {
-content: "";
-position: absolute;
-inset: -3rem;
-z-index: -1;
-background:
-linear-gradient(to bottom, var(--fundo), rgba(11,10,9,.62) 35%, var(--fundo) 96%),
-url("capa.png") center 28% / cover;
-filter: blur(14px) saturate(.7);
+  content: "";
+  position: absolute;
+  inset: -3rem;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, var(--fundo), rgba(11,10,9,.62) 35%, var(--fundo) 96%),
+    url("capa.png") center 28% / cover;
+  filter: blur(14px) saturate(.7);
 }
 .palavra h2 { max-width: 11em; }
 .palavra blockquote { margin-top: clamp(3rem, 6vw, 5.5rem); }
 .palavra blockquote p:first-child {
-font-family: var(--serifa);
-font-size: clamp(1.7rem, 3.7vw, 3.3rem);
-font-weight: 300;
-line-height: 1.22;
-letter-spacing: -.015em;
-max-width: 25em;
+  font-family: var(--serifa);
+  font-size: clamp(1.7rem, 3.7vw, 3.3rem);
+  font-weight: 300;
+  line-height: 1.22;
+  letter-spacing: -.015em;
+  max-width: 25em;
 }
 .palavra blockquote strong { font-weight: 400; color: var(--destaque); }
 .palavra blockquote p + p {
-margin-top: 2.5rem;
-max-width: 60ch;
-font-size: 1.125rem;
-color: #d8d1c6;
+  margin-top: 2.5rem;
+  max-width: 60ch;
+  font-size: 1.125rem;
+  color: #d8d1c6;
 }
 .assinatura { margin-top: 3rem; line-height: 1.5; color: var(--texto-2); }
 .assinatura strong { display: block; color: var(--texto); font-size: 1.2rem; }
+
 /* ---------- RODAPÉ ---------- */
 .rodape {
-display: flex;
-justify-content: space-between;
-align-items: center;
-flex-wrap: wrap;
-gap: 1rem 2rem;
-padding: 2.5rem var(--margem);
-border-top: 1px solid var(--linha);
-color: var(--texto-2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  padding: 2.5rem var(--margem);
+  border-top: 1px solid var(--linha);
+  color: var(--texto-2);
 }
 .rodape .marca { color: var(--texto); }
 .rodape a:last-child:hover { color: var(--destaque); }
+
 /* ---------- FOTO AMPLIADA ---------- */
 .ampliada {
-width: 100vw;
-height: 100vh;
-max-width: none;
-max-height: none;
-border: 0;
-background: rgba(5, 5, 4, .97);
-color: var(--texto);
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: rgba(5, 5, 4, .97);
+  color: var(--texto);
 }
 .ampliada img { width: 100%; height: 100%; object-fit: contain; padding: 4.5rem 1rem; }
 .ampliada button {
-position: absolute;
-top: 1rem;
-right: 1.25rem;
-padding: .7rem 1rem;
-font-weight: 600;
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  padding: .7rem 1rem;
+  font-weight: 600;
 }
+
 /* ---------- ENTRADA AO ROLAR ---------- */
 .js .surge {
-opacity: 0;
-transform: translateY(44px);
-transition: opacity 1.1s var(--suave), transform 1.1s var(--suave);
+  opacity: 0;
+  transform: translateY(44px);
+  transition: opacity 1.1s var(--suave), transform 1.1s var(--suave);
 }
 .js .surge.visivel { opacity: 1; transform: none; }
+
 /* ---------- CELULAR E TABLET ---------- */
 @media (max-width: 860px) {
-.abrir-menu {
-display: block;
-position: relative;
-z-index: 2;
-padding: .6rem 0 .6rem 1rem;
-font-weight: 600;
+  .abrir-menu {
+    display: block;
+    position: relative;
+    z-index: 2;
+    padding: .6rem 0 .6rem 1rem;
+    font-weight: 600;
+  }
+  .menu {
+    position: fixed;
+    inset: 0;
+    height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    gap: .5rem;
+    padding: var(--margem);
+    background: var(--fundo);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .35s, visibility .35s;
+  }
+  .menu.aberto { visibility: visible; opacity: 1; }
+  .menu a {
+    align-self: flex-start;
+    font-family: var(--titulo);
+    font-size: 3.2rem;
+    font-weight: 800;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+
+  .capa-foto {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 80%;
+    aspect-ratio: auto;
+    -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
+    mask-image: linear-gradient(to bottom, #000 65%, transparent);
+  }
+  .capa-foto img { object-position: 35% 20%; }
+  .capa::before {
+    background: linear-gradient(to top, var(--fundo) 12%, rgba(11,10,9,.72) 38%, transparent 66%),
+                linear-gradient(to bottom, rgba(11,10,9,.6), transparent 18%);
+  }
+  .capa h1 { font-size: min(28vw, 23vh); }
+  .capa-texto { margin-top: 1.4rem; }
+  .capa-link { margin-top: 1.5rem; }
+
+  .numeros { grid-template-columns: 1fr 1fr; gap: 2.5rem 1rem; }
+  .historia { grid-template-columns: minmax(0, 1fr); }
+  .historia > .foto { position: relative; top: 0; max-height: none; order: 2; }
+  .pilares div { grid-template-columns: 1fr; gap: .3rem; }
+
+  .capitulo { grid-template-columns: minmax(0, 1fr); }
+  .idade { position: static; }
+
+  .familia .prosa,
+  .familia .foto:nth-of-type(1) { grid-column: 1 / -1; padding-right: 0; }
+  .familia .foto:nth-of-type(2) { grid-column: 1 / 7; }
+  .familia .foto:nth-of-type(3) { grid-column: 7 / 13; }
+  .pelicula .foto { height: auto; width: 78vw; }
 }
-.menu {
-position: fixed;
-inset: 0;
-height: 100vh;
-flex-direction: column;
-justify-content: center;
-gap: .5rem;
-padding: var(--margem);
-background: var(--fundo);
-visibility: hidden;
-opacity: 0;
-transition: opacity .35s, visibility .35s;
-}
-.menu.aberto { visibility: visible; opacity: 1; }
-.menu a {
-align-self: flex-start;
-font-family: var(--titulo);
-font-size: 3.2rem;
-font-weight: 800;
-line-height: 1.05;
-text-transform: uppercase;
-}
-.capa-fundo {
-background-image: url("capa-celular.png");
-background-position: center 20%;
-}
-.capa-foto {
-inset: 0;
-width: 100%;
-height: 100%;
-}
-.capa-foto picture,
-.capa-foto img {
-object-position: center top;
-transform-origin: center 25%;
-}
-.capa::before {
-background:
-linear-gradient(to top, var(--fundo) 10%, rgba(11,10,9,.65) 34%, transparent 60%),
-linear-gradient(to bottom, rgba(11,10,9,.55), transparent 16%);
-}
-.capa h1 { font-size: min(26vw, 21vh); }
-.capa-texto { margin-top: 1.25rem; }
-.capa-link { margin-top: 1.4rem; }
-.numeros { grid-template-columns: 1fr 1fr; gap: 2.5rem 1rem; }
-.historia { grid-template-columns: minmax(0, 1fr); }
-.historia > .foto { position: relative; top: 0; max-height: none; order: 2; }
-.pilares div { grid-template-columns: 1fr; gap: .3rem; }
-.capitulo { grid-template-columns: minmax(0, 1fr); }
-.idade { position: static; }
-.familia .prosa,
-.familia .foto:nth-of-type(1) { grid-column: 1 / -1; padding-right: 0; }
-.familia .foto:nth-of-type(2) { grid-column: 1 / 7; }
-.familia .foto:nth-of-type(3) { grid-column: 7 / 13; }
-.pelicula .foto { height: auto; width: 78vw; }
-}
+
 @media (prefers-reduced-motion: reduce) {
-html { scroll-behavior: auto; }
-*, *::before, *::after { animation: none !important; transition: none !important; }
-.barra { display: none; }
-.js .surge { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .barra { display: none; }
+  .js .surge { opacity: 1; transform: none; }
 }
+</style>
+</head>
 
-Carlos Gohan
-Menu
+<body id="inicio">
 
-Trajetória
-Jornada
-Família
-Galeria
-Depoimento
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio">Carlos Gohan</a>
+  <button class="abrir-menu" id="abrirMenu" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav class="menu" id="menu" aria-label="Principal">
+    <a href="#historia">Trajetória</a>
+    <a href="#jornada">Jornada</a>
+    <a href="#familia">Família</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#depoimento">Depoimento</a>
+  </nav>
+</header>
 
-Carlos Gohan
-Dos primeiros movimentos na calistenia aos 2 anos de idade até conquistar o respeito dos maiores nomes da musculação no Brasil.
-Conheça a história
+<main>
 
+  <!-- CAPA -->
+  <section class="capa">
+    <div class="capa-fundo" aria-hidden="true"></div>
+    <div class="capa-foto">
+      <img src="capa.png" alt="Carlos Gohan de costas, com regata vermelha, segurando um cachorrinho preto" fetchpriority="high">
+    </div>
+    <div class="capa-conteudo">
+      <h1><span>Carlos</span> <span>Gohan</span></h1>
+      <p class="capa-texto">Dos primeiros movimentos na calistenia aos 2 anos de idade até conquistar o respeito dos maiores nomes da musculação no Brasil.</p>
+      <a class="capa-link" href="#historia">Conheça a história</a>
+    </div>
+    <div class="barra cima" aria-hidden="true"></div>
+    <div class="barra baixo" aria-hidden="true"></div>
+  </section>
 
-Início natural na calistenia e nas barras2 anos
-Modalidades entre lutas, quadra e pista+8
-Provas de corrida de rua concluídas10 km
-Orientação médica, estudos e disciplina100%
-A trajetória
-Como a disciplina construída desde a primeira infância transformou um menino apaixonado por movimento em referência nacional.
-Disciplina, alegria e amor pelo esporte
-Carlos Abolis, conhecido em todo o Brasil como Carlinhos Gohan, conquistou o respeito do universo fitness não apenas pela genética e maturidade muscular precoce, mas pela postura exemplar, humildade e domínio técnico das poses clássicas do fisiculturismo.
-Desde muito pequeno, o esporte sempre foi o principal canal para direcionar sua energia. Antes mesmo de pisar em uma sala de musculação, Carlos construiu uma base motora completa nas barras da calistenia, nos tatames das artes marciais e nas provas de corrida.
-Hoje, treinando com orientação profissional e acompanhamento médico rigoroso, ele realiza o sonho de estar ao lado de seus maiores ídolos e inspira milhares de jovens a buscarem uma rotina saudável.
-Base motoraCalistenia e controle corporal desde os 2 anos.
-MultiesportesJudô, Jiu-Jitsu, Muay Thai, Capoeira e 10 km.
-Saúde primeiroAcompanhamento pediátrico e médico contínuo.
+  <!-- NÚMEROS -->
+  <dl class="numeros">
+    <div><dt>Início natural na calistenia e nas barras</dt><dd>2 anos</dd></div>
+    <div><dt>Modalidades entre lutas, quadra e pista</dt><dd>+8</dd></div>
+    <div><dt>Provas de corrida de rua concluídas</dt><dd>10 km</dd></div>
+    <div><dt>Orientação médica, estudos e disciplina</dt><dd>100%</dd></div>
+  </dl>
 
+  <!-- TRAJETÓRIA -->
+  <section class="secao" id="historia">
+    <div class="miolo historia">
+      <figure class="foto surge">
+        <img src="sobre.jpg" alt="Retrato de Carlos Gohan" loading="lazy">
+      </figure>
+      <div>
+        <h2 class="surge">A trajetória</h2>
+        <p class="abertura surge">Como a disciplina construída desde a primeira infância transformou um menino apaixonado por movimento em referência nacional.</p>
+        <div class="prosa surge">
+          <h3>Disciplina, alegria e amor pelo esporte</h3>
+          <p>Carlos Abolis, conhecido em todo o Brasil como <strong>Carlinhos Gohan</strong>, conquistou o respeito do universo fitness não apenas pela genética e maturidade muscular precoce, mas pela postura exemplar, humildade e domínio técnico das poses clássicas do fisiculturismo.</p>
+          <p>Desde muito pequeno, o esporte sempre foi o principal canal para direcionar sua energia. Antes mesmo de pisar em uma sala de musculação, Carlos construiu uma base motora completa nas barras da calistenia, nos tatames das artes marciais e nas provas de corrida.</p>
+          <p>Hoje, treinando com orientação profissional e acompanhamento médico rigoroso, ele realiza o sonho de estar ao lado de seus maiores ídolos e inspira milhares de jovens a buscarem uma rotina saudável.</p>
+        </div>
+        <dl class="pilares surge">
+          <div><dt>Base motora</dt><dd>Calistenia e controle corporal desde os 2 anos.</dd></div>
+          <div><dt>Multiesportes</dt><dd>Judô, Jiu-Jitsu, Muay Thai, Capoeira e 10 km.</dd></div>
+          <div><dt>Saúde primeiro</dt><dd>Acompanhamento pediátrico e médico contínuo.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
 
-• Musculação
-CalisteniaJudôJiu-Jitsu
-• Muay Thai
-CapoeiraCorridaBasquete
-• Futsal
-HandebolSkate
-A jornada
-Do nascimento até os treinos atuais ao lado das maiores referências do esporte.
-0O começo de tudo
+  <!-- ESPORTES -->
+  <section class="esportes" aria-label="Esportes praticados">
+    <ul>
+      <li>Musculação</li><li>Calistenia</li><li>Judô</li><li>Jiu-Jitsu</li>
+      <li>Muay Thai</li><li>Capoeira</li><li>Corrida</li><li>Basquete</li>
+      <li>Futsal</li><li>Handebol</li><li>Skate</li>
+    </ul>
+  </section>
 
-Nascimento e primeiros passos
-Desde os primeiros meses de vida, Carlos já demonstrava uma energia fora do comum e uma força natural que impressionava todos ao redor. Sempre ativo e curioso, encontrou no movimento sua forma favorita de explorar o mundo.
-Primeira infância
+  <!-- LINHA DO TEMPO -->
+  <section class="secao" id="jornada">
+    <div class="miolo">
+      <div class="cabecalho surge">
+        <h2>A jornada</h2>
+        <p class="abertura">Do nascimento até os treinos atuais ao lado das maiores referências do esporte.</p>
+      </div>
 
+      <div class="linha" id="linha">
+        <div class="linha-progresso" aria-hidden="true"></div>
 
-2anos de idade
+        <article class="capitulo">
+          <div class="idade">0<small>O começo de tudo</small></div>
+          <div class="surge">
+            <h3>Nascimento e primeiros passos</h3>
+            <p>Desde os primeiros meses de vida, Carlos já demonstrava uma energia fora do comum e uma força natural que impressionava todos ao redor. Sempre ativo e curioso, encontrou no movimento sua forma favorita de explorar o mundo.</p>
+            <div class="fotos uma">
+              <figure class="foto"><img src="fase1.jpg" alt="Carlos na primeira infância" loading="lazy"><figcaption>Primeira infância</figcaption></figure>
+            </div>
+          </div>
+        </article>
 
-Descoberta da calistenia
-Com apenas 2 anos, brincando com o peso do próprio corpo, iniciou na calistenia. O domínio nas barras, o equilíbrio e a consciência corporal construíram uma base muscular sólida muito antes de conhecer qualquer aparelho de academia.
-Nas barras
+        <article class="capitulo">
+          <div class="idade">2<small>anos de idade</small></div>
+          <div class="surge">
+            <h3>Descoberta da calistenia</h3>
+            <p>Com apenas 2 anos, brincando com o peso do próprio corpo, iniciou na calistenia. O domínio nas barras, o equilíbrio e a consciência corporal construíram uma base muscular sólida muito antes de conhecer qualquer aparelho de academia.</p>
+            <div class="fotos uma">
+              <figure class="foto"><img src="fase2.jpg" alt="Carlos nas barras de calistenia" loading="lazy"><figcaption>Nas barras</figcaption></figure>
+            </div>
+          </div>
+        </article>
 
+        <article class="capitulo">
+          <div class="idade">+8<small>modalidades esportivas</small></div>
+          <div class="surge">
+            <h3>Artes marciais, quadras e 10 km</h3>
+            <p>Antes dos pesos, vieram os tatames e as pistas: Judô, Jiu-Jitsu, Muay Thai, Capoeira, basquete, futsal, handebol, skate e provas de corrida de 10 km moldaram sua disciplina, resistência cardiovascular e espírito esportivo.</p>
+            <div class="fotos duas">
+              <figure class="foto"><img src="fase3_1.jpg" alt="Carlos nas artes marciais" loading="lazy"><figcaption>Tatames e lutas</figcaption></figure>
+              <figure class="foto"><img src="fase3_2.jpg" alt="Carlos em corrida de 10 km" loading="lazy"><figcaption>Corrida de 10 km</figcaption></figure>
+            </div>
+          </div>
+        </article>
 
-+8modalidades esportivas
+        <article class="capitulo">
+          <div class="idade">11–12<small>anos, o fenômeno</small></div>
+          <div class="surge">
+            <h3>A paixão pela musculação</h3>
+            <p>Com acompanhamento médico e orientação profissional, Carlos mergulhou na musculação. Sua técnica de execução, facilidade nas poses clássicas e encontros com grandes referências como Ramon Dino e Julio Balestrin conquistaram o Brasil.</p>
+            <div class="fotos tres">
+              <figure class="foto"><img src="fase4_1.jpg" alt="Carlos em treino e com ídolos, foto 1" loading="lazy"></figure>
+              <figure class="foto"><img src="fase4_2.jpg" alt="Carlos em treino e com ídolos, foto 2" loading="lazy"></figure>
+              <figure class="foto"><img src="fase4_3.jpg" alt="Carlos em treino e com ídolos, foto 3" loading="lazy"></figure>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-Artes marciais, quadras e 10 km
-Antes dos pesos, vieram os tatames e as pistas: Judô, Jiu-Jitsu, Muay Thai, Capoeira, basquete, futsal, handebol, skate e provas de corrida de 10 km moldaram sua disciplina, resistência cardiovascular e espírito esportivo.
-Tatames e lutas
-Corrida de 10 km
+  <!-- FAMÍLIA -->
+  <section class="secao familia" id="familia">
+    <div class="miolo">
+      <div class="cabecalho surge">
+        <h2>A base familiar</h2>
+        <p class="abertura">O suporte diário que garante saúde, responsabilidade e equilíbrio em cada fase do crescimento.</p>
+      </div>
+      <div class="familia-grade">
+        <div class="prosa surge">
+          <h3>Família, apoio e cuidado em primeiro lugar</h3>
+          <p>Por trás de todo grande atleta existe uma base sólida. Na jornada do Carlos, o apoio incondicional de sua mãe, <strong>Mônica</strong>, e de toda a família sempre foi o pilar principal para que ele pudesse explorar seu potencial com segurança e alegria.</p>
+          <p>Mais do que incentivar nos treinos, a família garante que cada etapa seja vivida com responsabilidade: acompanhamento contínuo com pediatra, médicos do esporte e profissionais qualificados, respeitando sempre a infância, os estudos e a saúde acima de qualquer resultado.</p>
+        </div>
+        <figure class="foto surge"><img src="familia1.jpg" alt="Carlos e sua mãe, Mônica" loading="lazy"><figcaption>Carlos e a mãe, Mônica</figcaption></figure>
+        <figure class="foto surge"><img src="familia2.jpg" alt="Carlos em família" loading="lazy"><figcaption>Em família</figcaption></figure>
+        <figure class="foto surge"><img src="familia3.jpg" alt="Bastidores com a família" loading="lazy"><figcaption>Bastidores</figcaption></figure>
+      </div>
+      <blockquote class="surge">“O esporte entrou na vida do Carlos como ferramenta de saúde, disciplina e felicidade, sempre cercado pelo amor e pelo cuidado da família.”</blockquote>
+    </div>
+  </section>
 
+  <!-- GALERIA: para adicionar fotos, copie uma linha <figure> e troque o nome -->
+  <section class="secao galeria" id="galeria">
+    <div class="cabecalho surge">
+      <h2>Galeria de momentos</h2>
+      <p class="abertura">Registros marcantes de treinos, poses clássicas e encontros no esporte.</p>
+    </div>
+    <div class="pelicula" tabindex="0" role="region" aria-label="Galeria de fotos, role para o lado">
+      <figure class="foto"><img src="foto1.jpg" alt="Carlos Gohan, momento 1" loading="lazy"></figure>
+      <figure class="foto"><img src="foto2.jpg" alt="Carlos Gohan, momento 2" loading="lazy"></figure>
+      <figure class="foto"><img src="foto3.jpg" alt="Carlos Gohan, momento 3" loading="lazy"></figure>
+      <figure class="foto"><img src="foto4.jpg" alt="Carlos Gohan, momento 4" loading="lazy"></figure>
+    </div>
+  </section>
 
-11–12anos, o fenômeno
+  <!-- DEPOIMENTO -->
+  <section class="secao palavra" id="depoimento">
+    <div class="miolo">
+      <h2 class="surge">Por amor ao esporte, nunca por obrigação</h2>
+      <blockquote class="surge">
+        <p>“Muita gente pergunta se alguém me obriga a treinar ou a seguir essa rotina, e eu sempre faço questão de responder: <strong>ninguém me obriga a nada, eu faço porque eu amo e porque eu gosto de verdade!</strong>”</p>
+        <p>“Desde pequeno eu sempre tive muita energia e encontrei no esporte a minha maior alegria. Treinar, aprender cada movimento, conhecer meus ídolos e cuidar da minha saúde com o apoio da minha mãe e dos médicos é o meu sonho. Eu vivo a minha infância, estudo, brinco e estou na academia porque é onde eu me sinto feliz.”</p>
+      </blockquote>
+      <p class="assinatura surge"><strong>Carlos Gohan</strong>@carlinhosgohan<br>Depoimento compartilhado em suas redes sociais</p>
+    </div>
+  </section>
 
-A paixão pela musculação
-Com acompanhamento médico e orientação profissional, Carlos mergulhou na musculação. Sua técnica de execução, facilidade nas poses clássicas e encontros com grandes referências como Ramon Dino e Julio Balestrin conquistaram o Brasil.
-A base familiar
-O suporte diário que garante saúde, responsabilidade e equilíbrio em cada fase do crescimento.
-Família, apoio e cuidado em primeiro lugar
-Por trás de todo grande atleta existe uma base sólida. Na jornada do Carlos, o apoio incondicional de sua mãe, Mônica, e de toda a família sempre foi o pilar principal para que ele pudesse explorar seu potencial com segurança e alegria.
-Mais do que incentivar nos treinos, a família garante que cada etapa seja vivida com responsabilidade: acompanhamento contínuo com pediatra, médicos do esporte e profissionais qualificados, respeitando sempre a infância, os estudos e a saúde acima de qualquer resultado.
-Carlos e a mãe, Mônica
-Em família
-Bastidores
-“O esporte entrou na vida do Carlos como ferramenta de saúde, disciplina e felicidade, sempre cercado pelo amor e pelo cuidado da família.”
-Galeria de momentos
-Registros marcantes de treinos, poses clássicas e encontros no esporte.
-Por amor ao esporte, nunca por obrigação
-“Muita gente pergunta se alguém me obriga a treinar ou a seguir essa rotina, e eu sempre faço questão de responder: ninguém me obriga a nada, eu faço porque eu amo e porque eu gosto de verdade!”
-“Desde pequeno eu sempre tive muita energia e encontrei no esporte a minha maior alegria. Treinar, aprender cada movimento, conhecer meus ídolos e cuidar da minha saúde com o apoio da minha mãe e dos médicos é o meu sonho. Eu vivo a minha infância, estudo, brinco e estou na academia porque é onde eu me sinto feliz.”
-Carlos Gohan@carlinhosgohan
-Depoimento compartilhado em suas redes sociais
-Carlos Gohan
-A jornada do atleta
-Voltar ao topo
-Fechar
+</main>
+
+<footer class="rodape">
+  <span class="marca">Carlos Gohan</span>
+  <span>A jornada do atleta</span>
+  <a href="#inicio">Voltar ao topo</a>
+</footer>
+
+<dialog class="ampliada" id="ampliada" aria-label="Foto ampliada">
+  <img alt="">
+  <button type="button">Fechar</button>
+</dialog>
+
+<script>
 (function () {
-var topo = document.getElementById('topo');
-var menu = document.getElementById('menu');
-var botao = document.getElementById('abrirMenu');
-var linha = document.getElementById('linha');
-var links = Array.from(menu.querySelectorAll('a'));
-function alternarMenu(abrir) {
-menu.classList.toggle('aberto', abrir);
-document.body.classList.toggle('travado', abrir);
-botao.setAttribute('aria-expanded', abrir);
-botao.textContent = abrir ? 'Fechar' : 'Menu';
-}
-botao.addEventListener('click', function () {
-alternarMenu(!menu.classList.contains('aberto'));
-});
-links.forEach(function (a) {
-a.addEventListener('click', function () { alternarMenu(false); });
-});
-window.matchMedia('(min-width: 861px)').addEventListener('change', function () {
-alternarMenu(false);
-});
-var pendente = false;
-function atualizar() {
-pendente = false;
-topo.classList.toggle('rolou', window.scrollY > 60);
-var r = linha.getBoundingClientRect();
-var avanco = (window.innerHeight * 0.6 - r.top) / r.height;
-linha.style.setProperty('--avanco', Math.max(0, Math.min(1, avanco)));
-}
-function agendar() {
-if (!pendente) { pendente = true; requestAnimationFrame(atualizar); }
-}
-window.addEventListener('scroll', agendar, { passive: true });
-window.addEventListener('resize', agendar);
-atualizar();
-var entrada = new IntersectionObserver(function (itens) {
-itens.forEach(function (i) {
-if (i.isIntersecting) {
-i.target.classList.add('visivel');
-entrada.unobserve(i.target);
-}
-});
-}, { rootMargin: '0px 0px -8% 0px' });
-document.querySelectorAll('.surge').forEach(function (el) { entrada.observe(el); });
-var secoes = new IntersectionObserver(function (itens) {
-itens.forEach(function (i) {
-var link = links.find(function (a) { return a.hash === '#' + i.target.id; });
-if (link) link.classList.toggle('ativo', i.isIntersecting);
-});
-}, { rootMargin: '-45% 0px -54% 0px' });
-document.querySelectorAll('section[id]').forEach(function (s) { secoes.observe(s); });
-var ampliada = document.getElementById('ampliada');
-var grande = ampliada.querySelector('img');
-var fechar = ampliada.querySelector('button');
-function ampliar(foto) {
-var img = foto.querySelector('img');
-if (!img) return;
-grande.src = img.currentSrc || img.src;
-grande.alt = img.alt;
-ampliada.showModal();
-}
-document.addEventListener('click', function (e) {
-var foto = e.target.closest && e.target.closest('.foto.pronta');
-if (foto) ampliar(foto);
-});
-document.addEventListener('keydown', function (e) {
-if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('foto')) {
-e.preventDefault();
-ampliar(e.target);
-}
-});
-fechar.addEventListener('click', function () { ampliada.close(); });
-ampliada.addEventListener('click', function (e) {
-if (e.target === ampliada) ampliada.close();
-});
+  var topo = document.getElementById('topo');
+  var menu = document.getElementById('menu');
+  var botao = document.getElementById('abrirMenu');
+  var linha = document.getElementById('linha');
+  var links = Array.from(menu.querySelectorAll('a'));
+
+  // Menu do celular
+  function alternarMenu(abrir) {
+    menu.classList.toggle('aberto', abrir);
+    document.body.classList.toggle('travado', abrir);
+    botao.setAttribute('aria-expanded', abrir);
+    botao.textContent = abrir ? 'Fechar' : 'Menu';
+  }
+  botao.addEventListener('click', function () {
+    alternarMenu(!menu.classList.contains('aberto'));
+  });
+  links.forEach(function (a) {
+    a.addEventListener('click', function () { alternarMenu(false); });
+  });
+  window.matchMedia('(min-width: 861px)').addEventListener('change', function () {
+    alternarMenu(false);
+  });
+
+  // Menu ao rolar e progresso da linha do tempo
+  var pendente = false;
+  function atualizar() {
+    pendente = false;
+    topo.classList.toggle('rolou', window.scrollY > 60);
+    var r = linha.getBoundingClientRect();
+    var avanco = (window.innerHeight * 0.6 - r.top) / r.height;
+    linha.style.setProperty('--avanco', Math.max(0, Math.min(1, avanco)));
+  }
+  function agendar() {
+    if (!pendente) { pendente = true; requestAnimationFrame(atualizar); }
+  }
+  window.addEventListener('scroll', agendar, { passive: true });
+  window.addEventListener('resize', agendar);
+  atualizar();
+
+  // Entrada suave dos blocos
+  var entrada = new IntersectionObserver(function (itens) {
+    itens.forEach(function (i) {
+      if (i.isIntersecting) {
+        i.target.classList.add('visivel');
+        entrada.unobserve(i.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.surge').forEach(function (el) { entrada.observe(el); });
+
+  // Destaca a seção atual no menu
+  var secoes = new IntersectionObserver(function (itens) {
+    itens.forEach(function (i) {
+      var link = links.find(function (a) { return a.hash === '#' + i.target.id; });
+      if (link) link.classList.toggle('ativo', i.isIntersecting);
+    });
+  }, { rootMargin: '-45% 0px -54% 0px' });
+  document.querySelectorAll('section[id]').forEach(function (s) { secoes.observe(s); });
+
+  // Foto ampliada
+  var ampliada = document.getElementById('ampliada');
+  var grande = ampliada.querySelector('img');
+  function ampliar(foto) {
+    var img = foto.querySelector('img');
+    grande.src = img.currentSrc || img.src;
+    grande.alt = img.alt;
+    ampliada.showModal();
+    document.body.classList.add('travado');
+  }
+  document.addEventListener('click', function (e) {
+    var foto = e.target.closest('.foto.pronta');
+    if (foto) ampliar(foto);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.classList.contains('aberto')) {
+      alternarMenu(false);
+      botao.focus();
+    }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.foto.pronta')) {
+      e.preventDefault();
+      ampliar(e.target);
+    }
+  });
+  ampliada.addEventListener('click', function () { ampliada.close(); });
+  ampliada.addEventListener('close', function () {
+    document.body.classList.remove('travado');
+  });
 })();
+</script>
+</body>
+</html>
