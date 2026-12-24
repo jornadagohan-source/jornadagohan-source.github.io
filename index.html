@@ -1,79 +1,160 @@
-<!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>A jornada de Carlos Gohan</title>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@500;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f3f3f1;--card:#fff;--tx:#15161a;--mu:#62646c;--l:#dcdcd8;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#121318;--card:#1c1e25;--tx:#f4f4f2;--mu:#a5a8b3;--l:#31343e}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:500 16px/1.65 Manrope,system-ui,sans-serif;background:var(--bg);color:var(--tx)}
-h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.08;margin:0}
-.w{max-width:760px;margin:auto;padding:0 20px}
-header{background:#15161a;color:#fff;padding:44px 0 0}
-h1{font-size:clamp(3.4rem,17vw,7.5rem);text-transform:uppercase}header p{max-width:34ch;color:#c9cbd3}
-.btn{display:inline-block;padding:14px 24px;border-radius:99px;background:#d7263d;color:#fff;font-weight:800;text-decoration:none}
-.barra{display:flex;align-items:center;justify-content:center;gap:4px;margin:30px 0 -38px;position:relative;z-index:2}
-.barra i{width:16px;height:76px;border-radius:5px;background:#d7263d}.barra i:nth-child(2),.barra i:nth-child(6){height:60px;background:#1b5dbf}.barra i:nth-child(3),.barra i:nth-child(5){height:44px;background:#f2b705}
-.barra i:nth-child(4){width:46%;height:12px;background:#b9bcc4}
-.foto{display:grid;place-items:center;text-align:center;overflow:hidden;aspect-ratio:4/5;margin:0;border:2px dashed var(--l);border-radius:18px;background:var(--card);color:var(--mu);padding:12px;font-size:14px}
-.foto.cheia{padding:0;border:0}.foto img{width:100%;height:100%;object-fit:cover}
-#capa{max-width:420px;margin:60px auto 0}
-.ficha{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:34px 0;background:var(--l);border:1px solid var(--l);border-radius:18px;overflow:hidden}
-.ficha div{background:var(--card);padding:14px 16px}.ficha small{display:block;color:var(--mu)}.ficha b{font:400 1.6rem Anton,sans-serif}
-h2{font-size:clamp(2.2rem,9vw,3.4rem);margin:56px 0 24px}
-.cap{position:relative;padding:0 0 56px 78px}
-.cap::before{content:"";position:absolute;left:30px;top:0;bottom:0;width:6px;background:linear-gradient(90deg,#8d9099,#d5d7dd,#8d9099)}
-.disco{position:absolute;left:33px;top:4px;width:var(--t);height:var(--t);transform:translateX(-50%);border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 4px #0003,0 4px 12px #0004}
-.disco::after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--bg);box-shadow:0 0 0 3px #c5c8cf}
-.idade{font-weight:800;color:var(--mu)}h3{font-size:1.9rem;margin:2px 0 10px}.cap p{margin:0 0 18px;white-space:pre-line}
-.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.galeria .foto{aspect-ratio:1}
-.parceria{margin:64px 0 0;padding:30px 24px;border-radius:26px;background:#15161a;color:#fff;border-top:10px solid #f2b705}.parceria h2{margin:0 0 12px}
-footer{text-align:center;color:var(--mu);padding:36px 20px;font-size:14px}
-a:focus-visible{outline:3px solid #f2b705;outline-offset:3px}
-</style></head><body>
-<header><div class="w"><h1>A jornada de Carlos Gohan</h1><p>Do primeiro dia de vida à paixão pela musculação.</p><a class="btn" href="#historia">Ler a história</a>
-<div class="barra" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></header>
-<main class="w">
-<figure class="foto" id="capa" data-foto="capa"></figure>
-<div class="ficha" id="ficha"></div>
-<h2 id="historia">A história</h2><div id="caps"></div>
-<h2>Galeria</h2><div class="galeria" id="galeria"></div>
-<section class="parceria"><h2>Um convite para a parceria</h2><p id="convite"></p><a class="btn" id="contato">Responder por e-mail</a></section>
-</main>
-<footer>Homenagem feita por um fã. Este não é um site oficial.</footer>
-<script>
-// ===== TROQUE OS TEXTOS AQUI (mantenha as aspas) =====
-const SEU_EMAIL = 'coloque-seu-email@exemplo.com';
-const CONVITE = 'Escreva aqui quem você é, por que admira o Carlos e que parceria você propõe.';
-const FICHA = [['Nascimento','Data'],['Cidade','Cidade'],['Idade','Anos'],['Treina desde','Ano']];
-const CAPITULOS = [
-  ['0 anos', 'O nascimento', 'Onde e quando ele nasceu, e como foi a chegada dele na família.'],
-  ['Idade', 'A infância', 'Como ele era quando criança, do que gostava de brincar e que esportes praticava.'],
-  ['Idade', 'O primeiro treino', 'Como foi o primeiro contato com a musculação e quem estava com ele.'],
-  ['Idade', 'A paixão', 'O momento em que ele percebeu que amava treinar.'],
-  ['Idade', 'A evolução', 'A rotina, os desafios e as conquistas.'],
-  ['Hoje', 'Carlos Gohan hoje', 'Como ele está agora e quais são os próximos sonhos.']
-];
-// ===== NÃO PRECISA MUDAR DAQUI PARA BAIXO =====
-const el = (tag, texto, classe) => { const e = document.createElement(tag); if (texto) e.textContent = texto; if (classe) e.className = classe; return e; };
-function foto(f, nome) {
-  const tipos = ['jpg','jpeg','png'];
-  const img = new Image(); img.alt = 'Foto de Carlos Gohan';
-  let i = 0;
-  f.textContent = 'Espaço para foto: envie o arquivo ' + nome + '.jpg';
-  img.onload = () => { f.textContent = ''; f.classList.add('cheia'); f.append(img); };
-  img.onerror = () => { if (++i < tipos.length) img.src = nome + '.' + tipos[i]; };
-  img.src = nome + '.' + tipos[0];
-}
-foto(document.getElementById('capa'), 'capa');
-FICHA.forEach(([t,v]) => { const d = el('div'); d.append(el('small', t), el('b', v)); document.getElementById('ficha').append(d); });
-const cores = ['#e9e9e4','#1f8a4c','#f2b705','#1b5dbf','#d7263d','#15161a'];
-CAPITULOS.forEach(([idade, titulo, texto], n) => {
-  const a = el('article', '', 'cap'), disco = el('span', '', 'disco'), f = el('figure', '', 'foto');
-  disco.style.setProperty('--t', 36 + n * 6 + 'px'); disco.style.setProperty('--c', cores[n % cores.length]);
-  a.append(disco, el('div', idade, 'idade'), el('h3', titulo), el('p', texto), f);
-  document.getElementById('caps').append(a); foto(f, 'foto' + (n + 1));
-});
-for (let n = 1; n <= 6; n++) { const f = el('figure', '', 'foto'); document.getElementById('galeria').append(f); foto(f, 'galeria' + n); }
-document.getElementById('convite').textContent = CONVITE;
-document.getElementById('contato').href = 'mailto:' + SEU_EMAIL + '?subject=' + encodeURIComponent('Parceria: a jornada de Carlos Gohan');
-</script></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carlos Gohan | A Jornada de um Fenômeno do Esporte</title>
+    <!-- Tailwind CSS para estilização moderna e responsiva -->
+    <script src="https://tailwindcss.com"></script>
+    <!-- Fontes do Google: Oswald (Títulos esportivos) e Inter (Leitura limpa) -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            gold: '#F59E0B',
+                            orange: '#EA580C',
+                            dark: '#09090B',
+                            card: '#18181B',
+                            border: '#27272A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Efeito de brilho sutil nos cartões */
+        .glow-card:hover {
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.15);
+            border-color: rgba(245, 158, 11, 0.5);
+        }
+        /* Estilo para a caixa de placeholder de foto */
+        .photo-placeholder {
+            background-image: repeating-linear-gradient(
+                -45deg,
+                #18181B,
+                #18181B 10px,
+                #1f1f23 10px,
+                #1f1f23 20px
+            );
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-zinc-100 antialiased selection:bg-brand-gold selection:text-black">
+
+    <!-- NAVEGAÇÃO -->
+    <nav class="fixed top-0 w-full z-50 bg-brand-dark/90 backdrop-blur-md border-b border-brand-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#" class="font-display text-2xl font-bold tracking-wider uppercase text-white">
+                CARLOS <span class="text-brand-gold">GOHAN</span>
+            </a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-zinc-400">
+                <a href="#sobre" class="hover:text-brand-gold transition">A História</a>
+                <a href="#jornada" class="hover:text-brand-gold transition">Linha do Tempo</a>
+                <a href="#esportes" class="hover:text-brand-gold transition">Multiesportes</a>
+                <a href="#galeria" class="hover:text-brand-gold transition">Galeria</a>
+                <a href="#parceria" class="text-brand-gold font-semibold hover:text-amber-400 transition">Proposta de Parceria</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO / CAPA -->
+    <header class="relative pt-28 pb-20 md:pt-36 md:pb-28 px-4 sm:px-6 border-b border-brand-border overflow-hidden">
+        <!-- Fundo decorativo -->
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-900/20 via-brand-dark to-brand-dark -z-10"></div>
+        
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-brand-gold text-xs font-semibold uppercase tracking-wider">
+                    <span>⚡</span> Projeto Especial & Portfólio Oficial
+                </div>
+                <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold uppercase leading-none tracking-tight">
+                    A Jornada de <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-gold to-brand-orange">Carlos Gohan</span>
+                </h1>
+                <p class="text-lg text-zinc-400 leading-relaxed">
+                    Dos primeiros movimentos na calistenia aos 2 anos de idade até se tornar uma das maiores inspirações jovens da musculação e do fisiculturismo no Brasil.
+                </p>
+                <div class="flex flex-wrap gap-4 pt-2">
+                    <a href="#jornada" class="px-6 py-3.5 rounded-lg bg-brand-gold hover:bg-amber-400 text-black font-bold text-sm uppercase tracking-wider transition">
+                        Explorar a Jornada
+                    </a>
+                    <a href="#parceria" class="px-6 py-3.5 rounded-lg bg-brand-card hover:bg-zinc-800 border border-brand-border text-white font-semibold text-sm uppercase tracking-wider transition">
+                        Sobre a Parceria
+                    </a>
+                </div>
+            </div>
+
+            <!-- ESPAÇO PARA FOTO PRINCIPAL (CAPA) -->
+            <div class="relative">
+                <div class="aspect-[4/5] rounded-2xl border-2 border-dashed border-zinc-700 photo-placeholder flex flex-col items-center justify-center p-8 text-center group hover:border-brand-gold transition">
+                    <!-- QUANDO TIVER A FOTO, APAGUE ESTA DIV E USE A TAG <img src="img/capa.jpg" ...> ABAIXO -->
+                    <svg class="w-12 h-12 text-zinc-500 group-hover:text-brand-gold mb-3 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    <p class="font-display uppercase text-lg text-zinc-300">Espaço para Foto Principal</p>
+                    <p class="text-xs text-zinc-500 mt-1 max-w-xs">
+                        Substitua este bloco pela melhor foto do Carlos posando ou treinando (arquivo: <code class="text-brand-gold">img/capa.jpg</code>)
+                    </p>
+                </div>
+                <!-- Selo flutuante -->
+                <div class="absolute -bottom-5 -left-5 bg-brand-card border border-brand-border p-4 rounded-xl shadow-2xl hidden sm:block">
+                    <p class="font-display text-3xl font-bold text-brand-gold">12 ANOS</p>
+                    <p class="text-xs text-zinc-400 uppercase tracking-wider">Disciplina & Superação</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- INTRODUÇÃO / QUEM É -->
+    <section id="sobre" class="py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-8 md:p-12">
+            <div class="max-w-3xl space-y-6">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide">
+                    Mais que genética: <span class="text-brand-gold">Foco, Saúde e Amor pelo Esporte</span>
+                </h2>
+                <div class="space-y-4 text-zinc-300 leading-relaxed">
+                    <p>
+                        <strong>[ESPAÇO PARA TEXTO PERSONALIZADO]</strong> — Carlos Abolis, conhecido nacionalmente como <strong>Carlinhos Gohan</strong>, conquistou o respeito dos maiores nomes do fisiculturismo brasileiro não apenas pelo seu físico impressionante, mas pela sua alegria contagiante, humildade e domínio técnico nas poses.
+                    </p>
+                    <p>
+                        Com o apoio fundamental de sua mãe, <strong>Mônica</strong>, e acompanhamento multidisciplinar com pediatra e médicos do esporte, o esporte sempre foi o grande canal de energia, disciplina e superação na vida do Carlos.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LINHA DO TEMPO (DO NASCIMENTO ATÉ HOJE) -->
+    <section id="jornada" class="py-20 px-4 sm:px-6 bg-zinc-950/60 border-y border-brand-border">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-brand-gold text-xs font-bold uppercase tracking-widest">Evolução Cronológica</span>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase mt-2">A Linha do Tempo</h2>
+                <p class="text-zinc-400 mt-3 text-sm">Cada fase que construiu a base física e mental desse jovem atleta.</p>
+            </div>
+
+            <!-- Itens da Timeline -->
+            <div class="space-y-12 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-brand-gold before:via-zinc-700 before:to-transparent">
+
+                <!-- MARCO 1: NASCIMENTO E INFÂNCIA -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-brand-dark bg-brand-gold text-black font-bold shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow">
+                        1
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-brand-card border border-brand-border p-6 rounded-2xl glow-card transition">
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-gold">O Começo de Tudo</span>
+                        <h3 class="font-display text-2xl font-bold uppercase mt-1">Nascimento & Primeiros Passos</h3>
+                        
+                        <!-- Espaço para Foto do Marco 1 -->
+
